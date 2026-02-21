@@ -1,0 +1,8 @@
+{
+  "city": "YOUR CITY",
+  "wifi": {
+    "ssid": "SSID",
+    "password": "VERY_SECURE_PASSWORD"
+  },
+  "adminPassword": "lol no u"
+}

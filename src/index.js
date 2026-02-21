@@ -1,6 +1,23 @@
 import express from "express";
 import { createServer } from "http";
 import { Server } from "socket.io";
+import { readFileSync } from "fs";
+import { join, dirname } from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const config = JSON.parse(
+  readFileSync(join(__dirname, "../config.json"), "utf-8"),
+);
+
+function renderView(filename) {
+  const template = readFileSync(join(__dirname, "../views", filename), "utf-8");
+  return template
+    .replaceAll("{{CITY}}", config.city)
+    .replaceAll("{{WIFI_SSID}}", config.wifi.ssid)
+    .replaceAll("{{WIFI_PASSWORD}}", config.wifi.password)
+    .replaceAll("{{ADMIN_PASSWORD}}", config.adminPassword);
+}
 
 const app = express();
 const server = createServer(app);
@@ -38,11 +55,11 @@ app.get("/", (req, res) => {
 });
 
 app.get("/display", (req, res) => {
-  res.sendFile("display.html", { root: "./views" });
+  res.type("html").send(renderView("display.html"));
 });
 
 app.get("/admin", (req, res) => {
-  res.sendFile("admin.html", { root: "./views" });
+  res.type("html").send(renderView("admin.html"));
 });
 
 server.listen(process.env.PORT || 3000, () => {

@@ -6,11 +6,11 @@ code powering the lobby TV for [Campfire HK](https://campfire.hk).
 
 ((forked from [assemble tv thing](https://github.com/hackclub/assemble-tv-thing)))
 
+live: https://tv.campfire.hk
+
 use this for your campfire:
-```
-find . -type f -exec sed -i 's/Hong Kong/your city here/g' {} +
-```
-replace your city here with your city name
+1. config.json
+2. replace the city, wifi & ssid with urs
 
 ## how to run
 

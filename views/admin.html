@@ -15,7 +15,7 @@
     <body>
         <script>
             // prompt is a blocking operation, preventing the rest of the DOM from being parsed/rendered
-            if (prompt("Enter admin password:") === "campfire@2026") {
+            if (prompt("Enter admin password:") === "{{ADMIN_PASSWORD}}") {
                 document.body.style.display = "block";
             } else {
                 window.location.href = "/";
